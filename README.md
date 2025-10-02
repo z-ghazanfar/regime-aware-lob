@@ -14,6 +14,19 @@ Link: [High-Frequency Crypto Limit Order Book Data](https://www.kaggle.com/datas
 
 ---
 
+## 2. Problem Definition
+
+**Problem.** Given a limit order book (LOB) snapshot at time \(t\), can we (a) identify regimes of the book (balanced vs toxic) and (b) predict short‑horizon mid‑price direction (up / down / flat) over 10–60 seconds?
+
+**Motivation.** While it seems obvious that “more buyers = price up,” in practice this fails due to hidden liquidity, cancellations, and noise. Our goal is to show that:
+
+- **Balanced regimes:** order imbalance has little predictive power; prices move randomly.
+- **Toxic regimes:** imbalance and cancellations align with future price moves, and ML models can capture this edge.
+
+This project emphasizes **regime‑dependent predictability** and **adverse selection risk**, combining unsupervised regime discovery with supervised forecasting to show when ML can and cannot extract meaningful signals from the order book.
+
+---
+
 ## 3. Methods
 
 ### Data Preprocessing
