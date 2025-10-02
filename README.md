@@ -2,20 +2,15 @@
 
 ## 1. Introduction / Background
 
-\*_ need to add_
+Limit order books (LOBs) record all outstanding buy and sell orders and shape short-term price movements. A simple intuition is that when there are more buyers than sellers, prices should rise. In reality, this isn’t reliable because markets contain noise, hidden orders, and strategic behaviors that often cancel out these imbalances. Measures like VPIN / flow toxicity are used in market microstructure literature to capture this phenomenon. [1]
 
----
+Research and practice show that predictability is conditional: only in certain states of the order book does imbalance meaningfully translate into future price moves. In calm, balanced markets, forecasting models usually perform no better than chance. But in stressed or “toxic” states — when the book is heavily skewed, cancellations surge, or depth is uneven — these imbalances can become strong predictors of short-term price direction.
 
-## 2. Problem Definition
+Our project explores this idea in cryptocurrency markets. We will (1) cluster order book snapshots into regimes such as balanced vs. toxic using unsupervised methods, and (2) train supervised models to predict the short-horizon mid-price direction within each regime. The key hypothesis is that conditioning on regime reveals predictive signals that are hidden when treating all market states the same. [2]
 
-**Problem.** Given a limit order book (LOB) snapshot at time \(t\), can we (a) identify regimes of the book (balanced vs toxic) and (b) predict short‑horizon mid‑price direction (up / down / flat) over 10–60 seconds?
+Dataset: We will use historical order book and trade data from coinbase, available via Kaggle: Cryptocurrency Order Book Dataset. The dataset contains system time, midpoint, spread, buys, sells, distance, bids notional, and much more. Regime discovery needs shape (distances/depth) and behavior (market/limit/cancel flows) which can be calculated using this data. [2][3]
 
-**Motivation.** While it seems obvious that “more buyers = price up,” in practice this fails due to hidden liquidity, cancellations, and noise. Our goal is to show that:
-
-- **Balanced regimes:** order imbalance has little predictive power; prices move randomly.
-- **Toxic regimes:** imbalance and cancellations align with future price moves, and ML models can capture this edge.
-
-This project emphasizes **regime‑dependent predictability** and **adverse selection risk**, combining unsupervised regime discovery with supervised forecasting to show when ML can and cannot extract meaningful signals from the order book.
+Link: [High-Frequency Crypto Limit Order Book Data](https://www.kaggle.com/datasets/martinsn/high-frequency-crypto-limit-order-book-data)
 
 ---
 
